@@ -110,7 +110,7 @@ The script doesn't see Claude Code's `prefersReducedMotion` setting, so if you t
 
 ![The main theme colours](previews/palette.png)
 
-Greys carry the structure: bone `#d9cfcf` text, fog `#8f8589` hints, seam `#2e292f` borders, ash `#1a171b` behind your own messages. The brand accent is arterial `#d42a35` with a bone shimmer crossing the spinner verb. Added lines sit on a dim lichen background and removed lines on a dim oxblood one, with brighter word highlights. The mascot in the welcome header is arterial on void, through `clawd_body` and `clawd_background`, two tokens the docs leave out (checked in Claude Code 2.1.347); while ultracode is on, Claude Code draws it in `effortUltra` with its wand in `warning` instead.
+Greys carry the structure: bone `#d9cfcf` text, fog `#8f8589` hints, seam `#2e292f` borders, ash `#1a171b` behind your own messages. The brand accent is arterial `#d42a35` with a bone shimmer crossing the spinner verb. Claude Code only runs that shimmer in the first 10 seconds or so of thinking; once it says "still thinking", the sweep stops, and after about 17 seconds it draws the verb in `warning` copper without a shimmer (the same in 2.1.347 and 2.1.348). Added lines sit on a dim lichen background and removed lines on a dim oxblood one, with brighter word highlights. The mascot in the welcome header is arterial on void, through `clawd_body` and `clawd_background`, two tokens the docs leave out (checked in Claude Code 2.1.347); while ultracode is on, Claude Code draws it in `effortUltra` with its wand in `warning` instead.
 
 Each permission mode gets its own colour on the line under the prompt:
 
