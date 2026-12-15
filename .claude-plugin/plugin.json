@@ -1,0 +1,21 @@
+{
+  "name": "ichor",
+  "displayName": "Ichor",
+  "version": "1.0.0",
+  "description": "Ichor colour theme for Claude Code: a near-black void with blood-red accents. The status line and spinner verbs come with install.sh.",
+  "author": {
+    "name": "Sebastián Mendoza González",
+    "url": "https://github.com/GonzMenSeb"
+  },
+  "homepage": "https://github.com/GonzMenSeb/claude-code-ichor",
+  "repository": "https://github.com/GonzMenSeb/claude-code-ichor",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "status line",
+    "ichor",
+    "dark",
+    "red"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

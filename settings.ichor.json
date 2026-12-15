@@ -1,0 +1,58 @@
+{
+  "theme": "custom:ichor",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/ichor/statusline.sh",
+    "padding": 0,
+    "refreshInterval": 1
+  },
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": [
+      "Clotting",
+      "Coagulating",
+      "Draining",
+      "Distilling",
+      "Decanting",
+      "Transfusing",
+      "Circulating",
+      "Suturing",
+      "Cauterizing",
+      "Bloodletting",
+      "Taking a pulse",
+      "Steeping in the void",
+      "Reading the entrails",
+      "Embalming the logs",
+      "Hemorrhaging tokens"
+    ]
+  },
+  "spinnerTipsOverride": {
+    "label": "Ichor tip",
+    "tips": [
+      {
+        "id": "ichor-ctx",
+        "text": "The ctx percentage turns red at 90%. Run /compact before then.",
+        "priority": 2
+      },
+      {
+        "id": "ichor-cache",
+        "text": "A hollow dot in the status line means the prompt cache went cold: the next turn rewrites it.",
+        "cooldownSessions": 3
+      },
+      {
+        "id": "ichor-red",
+        "text": "Red means live or needs you. Everything grey can wait."
+      },
+      {
+        "id": "ichor-modes",
+        "text": "Shift+Tab cycles modes: plum is accept edits, teal is plan mode, copper is auto mode.",
+        "cooldownSessions": 3
+      },
+      {
+        "id": "ichor-newline",
+        "text": "Ctrl+J adds a new line without sending the prompt.",
+        "cooldownSessions": 5
+      }
+    ]
+  }
+}

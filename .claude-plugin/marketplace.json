@@ -1,0 +1,17 @@
+{
+  "name": "gonzmenseb-ichor",
+  "owner": {
+    "name": "Sebastián Mendoza González",
+    "url": "https://github.com/GonzMenSeb"
+  },
+  "plugins": [
+    {
+      "name": "ichor",
+      "source": "./",
+      "description": "Ichor colour theme for Claude Code"
+    }
+  ],
+  "metadata": {
+    "description": "The Ichor colour theme for Claude Code"
+  }
+}
