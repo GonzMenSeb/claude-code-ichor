@@ -274,8 +274,11 @@ seg_diff() {      # lines added and removed this session
 seg_model() {     # model and effort; $1 = 1 to drop the effort
   S=; P=
   [[ -n $ICHOR_SL_COST ]] && { local d; printf -v d '$%.2f' "$cost"; c "$FOG" "$d"; c "$MUTE" "  "; }
-  c "$BONE" "$model"
-  [[ -n $effort && $1 != 1 ]] && { c "$LABEL" " $G_MID "; c "$FOG" "$effort"; }
+  c "$DUSK_HI" "$model"
+  [[ -n $effort && $1 != 1 ]] || return 0
+  local heat=$FOG
+  case $effort in low) heat=$LICHEN ;; high) heat=$EMBER ;; xhigh) heat=$COPPER ;; max) heat=$ART ;; esac
+  c "$MUTE" " $G_MID "; c "$heat" "$effort"
 }
 seg_ctx() {       # $1 = bar cells (0 = no bar), $2 = show the window size
   S=; P=; local p=${ctx_pct:-0} col

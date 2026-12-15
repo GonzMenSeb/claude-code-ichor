@@ -70,7 +70,7 @@ Then pick Ichor in `/theme`. A plugin can't set a status line or spinner verbs, 
 
 ![The status line mid session](previews/statusline.png)
 
-**Line one, place.** The project folder in plum (the main checkout's name, also from inside a worktree), the branch in dusk, commits ahead in lichen and behind in ember, changed files in fog, the open pull request number, the worktree name, and the lines added and removed this session. On the right: the model and its effort level.
+**Line one, place.** The project folder in plum (the main checkout's name, also from inside a worktree), the branch in dusk, commits ahead in lichen and behind in ember, changed files in fog, the open pull request number, the worktree name, and the lines added and removed this session. On the right: the model in dusk `#929fc6`, then its effort level on a heat ramp: low lichen, medium fog, high ember, xhigh copper, max arterial.
 
 **Line two, budget.** The context window (bar, percentage of the auto-compact window, then tokens in context over the model's window), the 5-hour and 7-day limits with the time until each resets. On the right: the prompt cache, with a lichen dot while warm, copper in its last 5 minutes, hollow when cold, then the hit ratio and the time until it goes cold.
 
