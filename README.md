@@ -18,7 +18,7 @@ Ichor is the blood-red void desktop I use on Fedora KDE. This repo is its Claude
 <tr>
 <td width="33%" valign="top"><b>A theme for every token</b><br>Base <code>dark</code>, with all the colour tokens Claude Code documents overridden: accents, diffs, mode lines, usage meter, subagent colours and the ultrathink rainbow.</td>
 <td width="33%" valign="top"><b>A status line you read in one look</b><br>Place on top (project, branch, git state, lines changed), budget below (context, 5-hour and 7-day limits, prompt cache). Hues name things; one red measures.</td>
-<td width="33%" valign="top"><b>It beats</b><br>Every 2 seconds a lighter band passes over the red bars, like the shimmer that crosses the spinner verb. The number beside a bar turns alarm red at 90%.</td>
+<td width="33%" valign="top"><b>It beats</b><br>A glint runs along the red bars one cell a second, like the shimmer that crosses the spinner verb. The number beside a bar turns alarm red at 90%.</td>
 </tr>
 </table>
 
@@ -76,11 +76,11 @@ Then pick Ichor in `/theme`. A plugin can't set a status line or spinner verbs, 
 
 ### The heartbeat
 
-<p align="center"><img src="previews/heartbeat.gif" alt="Eight real frames, one per second: a lighter band moves along the red bars on every other second"></p>
+<p align="center"><img src="previews/heartbeat.gif" alt="Twelve real frames, one per second: an arterial glint moves one cell along the red bars each second"></p>
 
-The bars fill in oxblood `#6e0f17`, a deep red that reads as red on near-black without glowing, so three bars on one line stay calm. Once every 2 seconds a band about three cells wide passes over the fill: arterial `#d42a35` at its edges, pale rose `#f6cecb` at its centre. A status line can't animate by itself: Claude Code runs the script and shows what it printed until the next run, at most once a second. So the script draws one frame per run and picks the frame from the clock. These are the script's real frames with the context at 93%; the percentage is alarm red `#ff4545` because it is past 90%.
+The bars fill in oxblood `#6e0f17`, a deep red that reads as red on near-black without glowing, so three bars on one line stay calm. A status line can't animate by itself: Claude Code runs the script and shows what it printed until the next run, at most once a second. So the script draws one frame per run and picks the frame from the clock, and every frame moves a glint one cell along the fill, from the start of the bar to the tip of the fill, then starts again. The glint is one arterial `#d42a35` cell with blood `#a3121f` behind it and a dimmer red ahead, so each step reads as motion; it never goes lighter than arterial, so it doesn't flash on near-black. A bar with fewer than 3 filled cells stays plain oxblood, because a glint there could only blink. These are the script's real frames with the context at 96%: one pass of the 12-cell context bar, four of the 3-cell 5h bar and three of the 4-cell 7d bar. The context percentage is alarm red `#ff4545` because it is past 90%.
 
-The script takes about 15 to 20 ms a run (one `jq` call, git cached for 5 seconds, the band is plain bash arithmetic), so a run every second costs about 2% of one core. `./install.sh --no-pulse` turns it off.
+The script takes about 15 to 20 ms a run (one `jq` call, git cached for 5 seconds, the glint is plain bash arithmetic), so a run every second costs about 2% of one core. `./install.sh --no-pulse` turns it off.
 
 ### What it shows in each state
 
@@ -110,7 +110,7 @@ The script doesn't see Claude Code's `prefersReducedMotion` setting, so if you t
 
 ![The main theme colours](previews/palette.png)
 
-Greys carry the structure: bone `#d9cfcf` text, fog `#8f8589` hints, seam `#2e292f` borders, ash `#1a171b` behind your own messages. The brand accent is arterial `#d42a35` with a bone shimmer crossing the spinner verb. Added lines sit on a dim lichen background and removed lines on a dim oxblood one, with brighter word highlights.
+Greys carry the structure: bone `#d9cfcf` text, fog `#8f8589` hints, seam `#2e292f` borders, ash `#1a171b` behind your own messages. The brand accent is arterial `#d42a35` with a bone shimmer crossing the spinner verb. Added lines sit on a dim lichen background and removed lines on a dim oxblood one, with brighter word highlights. The mascot in the welcome header is arterial on void, through `clawd_body` and `clawd_background`, two tokens the docs leave out (checked in Claude Code 2.1.347); while ultracode is on, Claude Code draws it in `effortUltra` with its wand in `warning` instead.
 
 Each permission mode gets its own colour on the line under the prompt:
 
@@ -130,7 +130,7 @@ test/run.sh --show      # also prints each state
 python3 tools/previews.py   # redraws previews/ from test/out (needs Pillow)
 ```
 
-`test/run.sh` covers 24 states (fresh session, mid session, context at 79% and 93%, limit close, cache cooling and cold, worktrees, sub-folder, pull request, narrow terminals, no rate limits, the transcript fallback, eight heartbeat frames) and then runs a width check: every state at 23 widths from 36 to 220 columns, with the pulse off and on, fails if any line is wider than `COLUMNS - 4`.
+`test/run.sh` covers 29 states (fresh session, mid session, context at 79% and 93%, limit close, cache cooling and cold, worktrees, sub-folder, pull request, narrow terminals, no rate limits, the transcript fallback, twelve heartbeat frames) and then runs a width check: every state at 23 widths from 36 to 220 columns, with the pulse off and on, fails if any line is wider than `COLUMNS - 4`.
 
 To try one by hand: `COLUMNS=124 ./statusline.sh < test/out/mid.json` (after a test run).
 

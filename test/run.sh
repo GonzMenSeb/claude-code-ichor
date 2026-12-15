@@ -10,9 +10,11 @@ out="$here/out"; mkdir -p "$out"
 F=${ICHOR_FIX:-/tmp/ichor-sl-fixtures}
 NOW=1797348600            # 2026-12-15 10:30 in Bogota (UTC-5); the script reads it from ICHOR_SL_NOW
 export ICHOR_SL_NOW=$NOW ICHOR_SL_NOCACHE=1
-# the plain states run with the pulse off (the design pages animate the band themselves). The beat-N
-# states below are real heartbeat frames: ctx-near run at NOW+N seconds with the pulse on.
-export ICHOR_SL_PULSE=0
+# the plain states run with the pulse off (the design pages animate the bars themselves). The beat-N
+# states below are real heartbeat frames with the pulse on, run at BEAT+N seconds: bars of 12, 3 and 4
+# filled cells, so beat-0 to beat-11 are whole passes of every glint and the frames loop cleanly.
+export ICHOR_SL_PULSE=0 LC_ALL=C.UTF-8   # '.' in EPOCHREALTIME, and ${#line} counts characters
+BEAT=$(( NOW - NOW % 12 ))
 
 # ------------------------------------------------------------------ fixture repositories
 build_repos() {
@@ -132,7 +134,7 @@ STATE[no-limits]='del(.rate_limits)'
 STATE[fallback]='del(.prompt_cache) | .version="2.1.200" | .transcript_path=$F+"/transcript.jsonl"'
 STATE[style-line]='.'
 STATE[style-stack]='.'
-for i in 0 1 2 3 4 5 6 7; do STATE[beat-$i]=${STATE[ctx-near]}; done
+for i in {0..11}; do STATE[beat-$i]="${STATE[ctx-near]} | .context_window.used_percentage=96 | .context_window.total_input_tokens=192000 | .rate_limits.seven_day.used_percentage=67"; done
 COLS=([narrow]=92 [tiny]=64)
 STYLE=([style-line]=line [style-stack]=stack)
 
@@ -141,11 +143,11 @@ payload() { base | jq --arg F "$F" --argjson now $NOW "${STATE[$1]}"; }
 # ------------------------------------------------------------------ run
 [[ ${1:-} == --keep ]] || { build_repos >/dev/null 2>"${F%/}.log" || { cat "${F%/}.log"; exit 1; }; build_transcript; }
 order=(fresh mid ctx-warm ctx-near limit-close cache-cooling cache-cold worktree git-worktree subdir pr narrow tiny no-limits fallback style-line style-stack
-       beat-0 beat-1 beat-2 beat-3 beat-4 beat-5 beat-6 beat-7)
+       beat-{0..11})
 for s in "${order[@]}"; do
   payload "$s" > "$out/$s.json"
   t0=$EPOCHREALTIME
-  pulse=0 at=$NOW; [[ $s == beat-* ]] && pulse=1 at=$(( NOW + ${s#beat-} ))
+  pulse=0 at=$NOW; [[ $s == beat-* ]] && pulse=1 at=$(( BEAT + ${s#beat-} ))
   COLUMNS=${COLS[$s]:-124} ICHOR_SL_STYLE=${STYLE[$s]:-ledger} ICHOR_SL_PULSE=$pulse ICHOR_SL_NOW=$at \
     "$sl" < "$out/$s.json" > "$out/$s.ansi"
   t1=$EPOCHREALTIME
@@ -159,7 +161,6 @@ for f in "$out"/*.ansi; do sed -E 's/\x1b\[[0-9;]*m//g' "$f" > "${f%.ansi}.txt";
 # ------------------------------------------------------------------ width check
 # Every ledger state, with the pulse off and on, at widths from 36 to 220 columns: each line must be
 # at most COLUMNS - 4 (Claude Code cuts longer lines) and at most ICHOR_SL_MAXW (120) characters.
-export LC_ALL=C.UTF-8            # ${#line} counts characters
 fail=0 checked=0
 for s in "${order[@]}"; do
   [[ -n ${STYLE[$s]:-} ]] && continue        # the two rejected layouts are shown cut on purpose

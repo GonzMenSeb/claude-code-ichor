@@ -70,7 +70,7 @@ PLUM_HI='208;140;188'; DUSK_HI='146;159;198'     # ANSI 13 and 12 of the Ichor t
 #   ember   other people's work you do not have yet: commits to pull
 #   copper  the last stretch before the prompt cache goes cold
 #   oxblood the filled part of a bar (a deep red: the bar is a gauge, not a warning)
-#   alarm   a percentage at 90% or more: compact, or slow down. Also the shoulders of the heartbeat band
+#   alarm   a percentage at 90% or more: compact, or slow down
 E=$'\e'
 
 # glyphs (Nerd Font icons and box drawing; MonaspiceNe Nerd Font has them all)
@@ -87,44 +87,33 @@ sp() { S+=' '; P+=' '; }
 # Bars (context, 5h, 7d) fill with one deep red, oxblood, on a seam track. The bar shows how much is used;
 # the percentage beside it says when that matters: bone until 90%, alarm red from 90%.
 #
-# Heartbeat: once every 2 seconds a lighter band passes over the red, like the claudeShimmer
-# reflection on the spinner verb. A status line cannot animate by itself: Claude Code runs the script
-# and shows what it prints, at most once a second (statusLine.refreshInterval: 1). So each run works
-# out its frame from the clock. On even seconds the bars carry the band, on odd seconds they are plain
-# red. From one beat to the next the band moves along the fill, so over a few beats it crosses the
-# bar from the empty end to the tip and starts again. All bars beat together.
-# ICHOR_SL_PULSE=0 turns it off (then set refreshInterval back to 30).
-BLOOD_R=110;  BLOOD_G=15;  BLOOD_B=23      # fill, oxblood   #6e0f17 (a deep red)
-ART_R=212;    ART_G=42;    ART_B=53        # band shoulders  #d42a35 (arterial)
-ALARM_R=255;  ALARM_G=69;  ALARM_B=69      # percentage from 90%  #ff4545
-ROSE_R=246;   ROSE_G=206;  ROSE_B=203      # band centre     #f6cecb, a pale rose
-FILL="$BLOOD_R;$BLOOD_G;$BLOOD_B"; ALARM="$ALARM_R;$ALARM_G;$ALARM_B"
-beat=-1                                    # which beat this frame shows; -1 = a plain frame
-[[ ${ICHOR_SL_PULSE:-1} != 0 ]] && (( now % 2 == 0 )) && beat=$(( now / 2 ))
+# Heartbeat: Claude Code redraws at most once a second, so each run takes its frame from the clock and
+# moves a glint one cell towards the tip. It peaks at arterial, never lighter, so it does not flash on
+# near-black; under 3 filled cells a glint would only blink, so short bars stay plain.
+FILL='110;15;23'      # #6e0f17 oxblood
+TRAIL='163;18;31'     # #a3121f blood, behind the glint
+LEAD='137;16;27'      # #89101b, ahead of it
+ALARM='255;69;69'     # #ff4545, a percentage from 90%
+glint=-1
+[[ ${ICHOR_SL_PULSE:-1} != 0 ]] && glint=$now
 lvl() {   # LV = text colour for a percentage: bone, alarm from 90
   if (( $1 >= 90 )); then LV=$ALARM; else LV=$BONE; fi
 }
 bar() {   # bar <pct> <cells>: heavy rule for the used part, light rule for the rest
-  local on=$(( ($1 * $2 + 50) / 100 )) i b n pos d t
+  local on=$(( ($1 * $2 + 50) / 100 )) i b k
   (( $1 > 0 && on == 0 )) && on=1; (( on > $2 )) && on=$2
-  if (( beat < 0 || on == 0 )); then
+  if (( glint < 0 || on < 3 )); then
     printf -v b '%*s' "$on" ''
     [[ -n $b ]] && c "$FILL" "${b// /$G_ON}"
   else
-    # n stops per pass, one per two cells and at most 4; this beat's band centre sits in the middle of
-    # stop beat%n, in tenths of a cell. Cells within 1.5 cells of it are lit, eased: red, alarm, pale rose.
-    n=$(( (on + 1) / 2 )); (( n > 4 )) && n=4
-    pos=$(( on * 10 * (2 * (beat % n) + 1) / (2 * n) ))
+    k=$(( glint % on ))
     for (( i = 0; i < on; i++ )); do
-      d=$(( i * 10 + 5 - pos )); (( d < 0 )) && d=$(( -d ))
-      if (( d >= 15 )); then c "$FILL" "$G_ON"; continue; fi
-      t=$(( (15 - d) * 1000 / 15 )); t=$(( t * t * (3000 - 2 * t) / 1000000 ))   # smoothstep, 0..1000
-      if (( t < 500 )); then t=$(( t * 2 ))
-        RGB="$(( BLOOD_R + (ART_R - BLOOD_R) * t / 1000 ));$(( BLOOD_G + (ART_G - BLOOD_G) * t / 1000 ));$(( BLOOD_B + (ART_B - BLOOD_B) * t / 1000 ))"
-      else t=$(( t * 2 - 1000 ))
-        RGB="$(( ART_R + (ROSE_R - ART_R) * t / 1000 ));$(( ART_G + (ROSE_G - ART_G) * t / 1000 ));$(( ART_B + (ROSE_B - ART_B) * t / 1000 ))"
-      fi
-      c "$RGB" "$G_ON"
+      case $(( i - k )) in
+        0)  c "$ART" "$G_ON" ;;
+        -1) c "$TRAIL" "$G_ON" ;;
+        1)  c "$LEAD" "$G_ON" ;;
+        *)  c "$FILL" "$G_ON" ;;
+      esac
     done
   fi
   printf -v b '%*s' $(( $2 - on )) ''

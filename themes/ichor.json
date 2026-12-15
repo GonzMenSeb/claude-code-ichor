@@ -4,6 +4,8 @@
   "overrides": {
     "claude": "#d42a35",
     "claudeShimmer": "#d9cfcf",
+    "clawd_body": "#d42a35",
+    "clawd_background": "#0b0a0c",
     "text": "#d9cfcf",
     "inverseText": "#0b0a0c",
     "inactive": "#8f8589",

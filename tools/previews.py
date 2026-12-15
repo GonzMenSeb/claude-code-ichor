@@ -167,9 +167,9 @@ def main():
     rows = parse(sl("mid"))
     frame(rows, 120, p, top_bar=False).save(os.path.join(PREV, "statusline.png"))
 
-    # 3. the heartbeat: eight real frames, one per second, context at 93%
+    # 3. the heartbeat: twelve real frames, one per second, context at 96%
     frames = []
-    for i in range(8):
+    for i in range(12):
         frames.append(frame(parse(sl(f"beat-{i}")), 120, p, top_bar=False).convert("P", palette=Image.ADAPTIVE, colors=128))
     frames[0].save(os.path.join(PREV, "heartbeat.gif"), save_all=True, append_images=frames[1:], duration=1000, loop=0, optimize=True)
 
