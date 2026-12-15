@@ -89,11 +89,12 @@ sp() { S+=' '; P+=' '; }
 #
 # Heartbeat: Claude Code redraws at most once a second, so each run takes its frame from the clock and
 # moves a glint one cell towards the tip. It peaks at arterial, never lighter, so it does not flash on
-# near-black; under 3 filled cells a glint would only blink, so short bars stay plain.
+# near-black. A glint on 1 or 2 cells would only blink, so there the tip cell pulses over 4 seconds.
 FILL='110;15;23'      # #6e0f17 oxblood
-TRAIL='163;18;31'     # #a3121f blood, behind the glint
-LEAD='137;16;27'      # #89101b, ahead of it
+TRAIL='163;18;25'     # #a31219 blood with less blue, so tmux's 256 colours keep it red
+LEAD='137;16;25'      # #891019, ahead of it
 ALARM='255;69;69'     # #ff4545, a percentage from 90%
+TIP=("$FILL" "$TRAIL" "$ART" "$TRAIL")
 glint=-1
 [[ ${ICHOR_SL_PULSE:-1} != 0 ]] && glint=$now
 lvl() {   # LV = text colour for a percentage: bone, alarm from 90
@@ -102,9 +103,12 @@ lvl() {   # LV = text colour for a percentage: bone, alarm from 90
 bar() {   # bar <pct> <cells>: heavy rule for the used part, light rule for the rest
   local on=$(( ($1 * $2 + 50) / 100 )) i b k
   (( $1 > 0 && on == 0 )) && on=1; (( on > $2 )) && on=$2
-  if (( glint < 0 || on < 3 )); then
+  if (( glint < 0 || on == 0 )); then
     printf -v b '%*s' "$on" ''
     [[ -n $b ]] && c "$FILL" "${b// /$G_ON}"
+  elif (( on < 3 )); then
+    (( on == 2 )) && c "$FILL" "$G_ON"
+    c "${TIP[glint % 4]}" "$G_ON"
   else
     k=$(( glint % on ))
     for (( i = 0; i < on; i++ )); do

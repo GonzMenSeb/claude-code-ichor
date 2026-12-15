@@ -11,8 +11,8 @@ F=${ICHOR_FIX:-/tmp/ichor-sl-fixtures}
 NOW=1797348600            # 2026-12-15 10:30 in Bogota (UTC-5); the script reads it from ICHOR_SL_NOW
 export ICHOR_SL_NOW=$NOW ICHOR_SL_NOCACHE=1
 # the plain states run with the pulse off (the design pages animate the bars themselves). The beat-N
-# states below are real heartbeat frames with the pulse on, run at BEAT+N seconds: bars of 12, 3 and 4
-# filled cells, so beat-0 to beat-11 are whole passes of every glint and the frames loop cleanly.
+# states below are real heartbeat frames with the pulse on, run at BEAT+N seconds: bars of 12, 2 and 4
+# filled cells, so beat-0 to beat-11 are whole cycles of every bar and the frames loop cleanly.
 export ICHOR_SL_PULSE=0 LC_ALL=C.UTF-8   # '.' in EPOCHREALTIME, and ${#line} counts characters
 BEAT=$(( NOW - NOW % 12 ))
 
@@ -134,7 +134,7 @@ STATE[no-limits]='del(.rate_limits)'
 STATE[fallback]='del(.prompt_cache) | .version="2.1.200" | .transcript_path=$F+"/transcript.jsonl"'
 STATE[style-line]='.'
 STATE[style-stack]='.'
-for i in {0..11}; do STATE[beat-$i]="${STATE[ctx-near]} | .context_window.used_percentage=96 | .context_window.total_input_tokens=192000 | .rate_limits.seven_day.used_percentage=67"; done
+for i in {0..11}; do STATE[beat-$i]="${STATE[ctx-near]} | .context_window.used_percentage=96 | .context_window.total_input_tokens=192000 | .rate_limits.five_hour.used_percentage=25 | .rate_limits.seven_day.used_percentage=67"; done
 COLS=([narrow]=92 [tiny]=64)
 STYLE=([style-line]=line [style-stack]=stack)
 
