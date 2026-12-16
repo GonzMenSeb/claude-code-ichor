@@ -1,5 +1,9 @@
 # Ichor for Claude Code
 
+[![dependencies](https://img.shields.io/badge/dependencies-bash%205%20%C2%B7%20jq%20%C2%B7%20git-blue)](#install)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-2.1.348-blueviolet)](https://code.claude.com)
+[![license](https://img.shields.io/badge/license-MIT-grey)](LICENSE)
+
 A dark red colour theme, a two-line status line and a set of spinner verbs for the [Claude Code](https://code.claude.com) CLI. It is the Claude Code part of Ichor, the near-black and blood-red desktop I run on Fedora KDE.
 
 ![Claude Code with the Ichor theme, status line under the prompt](previews/session.png)
